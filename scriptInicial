@@ -1,0 +1,67 @@
+SET FOREIGN_KEY_CHECKS = 0;
+DROP DATABASE IF EXISTS rapidisimo_db;
+CREATE DATABASE rapidisimo_db;
+USE rapidisimo_db;
+SET FOREIGN_KEY_CHECKS = 1;
+
+CREATE TABLE professors (
+Id INT AUTO_INCREMENT PRIMARY KEY,
+FullName VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE students (
+Id INT AUTO_INCREMENT PRIMARY KEY,
+FullName VARCHAR(100) NOT NULL,
+Email VARCHAR(100) NOT NULL UNIQUE,
+Password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE subjects (
+Id INT AUTO_INCREMENT PRIMARY KEY,
+Name VARCHAR(100) NOT NULL,
+Credits INT NOT NULL,
+ProfessorId INT NOT NULL,
+CONSTRAINT fk_subject_professor FOREIGN KEY (ProfessorId) REFERENCES professors(Id) ON DELETE CASCADE,
+CONSTRAINT unique_subject_per_professor UNIQUE (Name, ProfessorId)
+);
+
+-- Tabla de Inscripciones (Muchos a Muchos)
+CREATE TABLE enrollments (
+Id INT AUTO_INCREMENT PRIMARY KEY,
+StudentId INT NOT NULL,
+SubjectId INT NOT NULL,
+EnrollmentDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+CONSTRAINT fk_enroll_student FOREIGN KEY (StudentId) REFERENCES students(Id) ON DELETE CASCADE,
+CONSTRAINT fk_enroll_subject FOREIGN KEY (SubjectId) REFERENCES subjects(Id) ON DELETE CASCADE
+);
+
+INSERT INTO professors (Id, FullName) VALUES
+(1, 'Ing. Alan Turing'),
+(2, 'Dra. Margaret Hamilton'),
+(3, 'Lic. Ada Lovelace'),
+(4, 'Dr. Edgar Codd'),
+(5, 'Mag. Isaac Newton'),
+(6, 'Dra. Katherine Johnson'),
+(7, 'Lic. Blaise Pascal'),
+(8, 'Ing. Linus Torvalds'),
+(9, 'Dr. Sócrates'),
+(10, 'Mag. Peter Drucker');
+
+INSERT INTO subjects (Name, Credits, ProfessorId) VALUES
+('Algoritmos 1', 4, 1),
+('Algoritmos 1', 4, 2),
+('Estructura de Datos', 4, 1),
+('Programación Orientada a Objetos', 3, 3),
+('Bases de Datos I', 3, 1),
+('Bases de Datos I', 3, 4),
+('Bases de Datos II', 4, 4),
+('Cálculo Diferencial', 4, 5),
+('Cálculo Diferencial', 4, 6),
+('Álgebra Lineal', 3, 5),
+('Estadística Inferencial', 3, 7),
+('Ingeniería de Software I', 3, 8),
+('Ingeniería de Software II', 4, 8),
+('Arquitectura de Software', 3, 3),
+('Ética Profesional', 2, 9),
+('Gestión de Proyectos', 3, 10),
+('Sistemas Operativos', 4, 2);
