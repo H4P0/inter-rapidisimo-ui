@@ -1,1 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
+body,
+.card,
+.table,
+.subject-tag,
+.form-control,
+.input-group-text,
+.badge,
+.modal-content {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+* {
+  transition: background-color 0.3s ease-in-out;
+} /* You can add global styles to this file, and also import other style files */

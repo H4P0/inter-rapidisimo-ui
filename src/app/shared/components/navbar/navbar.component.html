@@ -1,0 +1,43 @@
+<nav class="navbar navbar-expand-lg shadow-sm sticky-top custom-nav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/registration">
+      <div class="brand-icon">
+        <i class="bi bi-mortarboard-fill"></i>
+      </div>
+      <span class="brand-text"
+        >REGISTRO MATERIAS <span class="text-primary">UNIVERSIDAD INTERRAPIDISIMO</span></span
+      >
+    </a>
+
+    <div class="d-flex align-items-center gap-3">
+      <button
+        class="btn btn-link nav-link theme-toggle"
+        (click)="themeService.toggleTheme()"
+        [title]="themeService.darkMode() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+      >
+        <i
+          class="bi"
+          [ngClass]="
+            themeService.darkMode() ? 'bi-sun-fill text-warning' : 'bi-moon-stars-fill text-primary'
+          "
+        ></i>
+      </button>
+
+      @if (authService.isLoggedIn()) {
+      <div class="user-profile d-flex align-items-center">
+        <div class="divider me-3"></div>
+        <div class="user-info me-3 d-none d-sm-block text-end">
+          <small class="text-muted d-block">Estudiante</small>
+          <span class="fw-bold">{{ authService.currentUser()?.fullName }}</span>
+        </div>
+        <button
+          class="btn btn-outline-danger btn-sm rounded-pill px-3 shadow-sm"
+          (click)="onLogout()"
+        >
+          <i class="bi bi-box-arrow-right me-1"></i> Salir
+        </button>
+      </div>
+      }
+    </div>
+  </div>
+</nav>

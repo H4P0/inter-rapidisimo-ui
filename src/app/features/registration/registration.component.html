@@ -1,0 +1,132 @@
+<div class="container mt-5 animate__animated animate__fadeIn pb-5">
+  <div class="row align-items-center mb-4">
+    <div class="col-md-6">
+      <h2 class="fw-bold mb-0">Gestión Académica</h2>
+      <p class="text-muted">Inscribe tus materias para este periodo</p>
+    </div>
+    <div class="col-md-6 d-flex justify-content-md-end gap-3 mt-3 mt-md-0">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Buscar materia o docente..."
+          [ngModel]="searchTerm()"
+          (ngModelChange)="searchTerm.set($event)"
+        />
+      </div>
+      <div
+        class="badge p-3 shadow-sm d-flex align-items-center gap-2"
+        [class.bg-primary]="!isOverLimit()"
+        [class.bg-danger]="isOverLimit()"
+        style="border-radius: 12px; height: 45px"
+      >
+        <i class="bi bi-layers-fill"></i>
+        <span>{{ totalSelected() }} / 3</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-lg border-0 custom-card">
+    <div class="table-responsive" style="max-height: 500px">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="sticky-top bg-white z-1">
+          <tr>
+            <th class="ps-4">Materia</th>
+            <th>Docente</th>
+            <th class="text-center">Créditos</th>
+            <th class="text-end pe-4">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (s of filteredSubjects(); track s.id) {
+          <!-- Guardamos el resultado de la validación en una variable para no llamar a la función múltiples veces -->
+          @let check = checkConflict(s);
+          <tr
+            (click)="toggleSubject(s.id)"
+            [class.table-active]="selectedIds().includes(s.id)"
+            [class.row-disabled]="enrolledIds().includes(s.id) || check.conflict"
+            class="cursor-pointer transition-all"
+          >
+            <td class="ps-4">
+              <div class="d-flex align-items-center gap-3">
+                <div class="form-check mb-0">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    [checked]="selectedIds().includes(s.id)"
+                    [disabled]="enrolledIds().includes(s.id) || check.conflict"
+                    (click)="$event.stopPropagation(); toggleSubject(s.id)"
+                  />
+                </div>
+                <span class="fw-bold">{{ s.name }}</span>
+              </div>
+            </td>
+            <td>
+              <span class="text-muted small">
+                <i class="bi bi-person-circle me-1"></i>{{ s.professorName }}
+              </span>
+            </td>
+            <td class="text-center">
+              <span class="badge bg-light text-dark border">{{ s.credits }} pts</span>
+            </td>
+            <td class="text-end pe-4">
+              @if (enrolledIds().includes(s.id)) {
+              <span class="text-success small fw-bold"
+                ><i class="bi bi-check-all me-1"></i>YA INSCRITA</span
+              >
+              } @else if (check.conflict) {
+              <span
+                class="text-warning small"
+                [title]="
+                  check.type === 'professor' ? 'Docente ya seleccionado' : 'Materia ya seleccionada'
+                "
+              >
+                <i class="bi bi-exclamation-triangle"></i> Conflicto
+              </span>
+              } @else if (selectedIds().includes(s.id)) {
+              <span class="badge bg-primary rounded-pill px-3">Listo</span>
+              } @else {
+              <span class="text-muted small">Disponible</span>
+              }
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="4" class="text-center py-5 text-muted">
+              <i class="bi bi-search fs-1 d-block mb-2"></i>
+              No se encontraron materias que coincidan.
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  @if (hasChanges()) {
+  <div class="floating-action-bar animate__animated animate__slideInUp">
+    <div class="container d-flex align-items-center justify-content-between">
+      <div class="d-none d-md-block">
+        <h6 class="mb-0 fw-bold">Nuevas materias seleccionadas:</h6>
+        <small class="text-white-50">Haz clic en confirmar para guardar tus cambios</small>
+      </div>
+      <div class="d-flex gap-3 align-items-center w-100 w-md-auto">
+        <div class="subjects-preview d-flex gap-2">
+          @for (sub of newSubjectsToInscribe(); track sub.id) {
+          <span class="badge bg-white text-primary">{{ sub.name }}</span>
+          }
+        </div>
+        <button
+          class="btn btn-light fw-bold px-4"
+          (click)="onSubmit()"
+          [disabled]="loading() || isOverLimit()"
+        >
+          @if (loading()) { <span class="spinner-border spinner-border-sm"></span> } @else {
+          <i class="bi bi-cloud-upload-fill me-2"></i>Confirmar }
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+</div>

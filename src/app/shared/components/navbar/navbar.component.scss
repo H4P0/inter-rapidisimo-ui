@@ -1,0 +1,58 @@
+.custom-nav {
+  background: var(--bs-body-bg);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  height: 70px;
+
+  .brand-icon {
+    background: #0d6efd;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .brand-text {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--bs-body-color);
+  }
+
+  .theme-toggle {
+    font-size: 1.3rem;
+    padding: 0;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    &:hover {
+      transform: rotate(15deg) scale(1.1);
+    }
+  }
+
+  .divider {
+    height: 30px;
+    width: 1px;
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  .user-info {
+    line-height: 1.2;
+    span {
+      color: var(--bs-body-color);
+    }
+  }
+}
+
+[data-bs-theme='dark'] {
+  .custom-nav {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: #1a1d20;
+
+    .divider {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+}
